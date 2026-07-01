@@ -1,0 +1,100 @@
+.hero {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+}
+.sphere {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(74%, 1180px);
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+  filter: blur(26px);
+}
+.scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, #0a0e0e 19%, rgba(10, 14, 14, 0.45) 46%, transparent 72%);
+}
+.content {
+  position: relative;
+  z-index: 1;
+  max-width: 1180px;
+  width: 100%;
+  margin: 0 auto;
+}
+.reveal {
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.eyebrow {
+  font-family: var(--font-jetbrains-mono), monospace;
+  color: #8a9694;
+  text-transform: uppercase;
+}
+.roleBadge {
+  display: inline-flex;
+  align-items: center;
+  background: #5fb6c2;
+  box-shadow: 0 0 70px rgba(79, 168, 181, 0.28);
+}
+.roleWord {
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+  color: #06100f;
+  white-space: nowrap;
+}
+.engineerRow {
+  display: flex;
+  align-items: center;
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.engineer {
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 0.88;
+  color: #f4f8f7;
+  white-space: nowrap;
+}
+.rule {
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.22);
+  min-width: 30px;
+}
+.tagline {
+  margin-top: clamp(30px, 4.5vh, 48px);
+  max-width: 500px;
+  font-size: clamp(15px, 1.4vw, 17px);
+  line-height: 1.65;
+  color: #8a9794;
+}
+.scrollCue {
+  position: absolute;
+  bottom: 34px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.16em;
+  color: #5f6f6d;
+  text-transform: uppercase;
+  z-index: 1;
+}
+.arrowBob {
+  animation: cueBob 1.8s ease-in-out infinite;
+}

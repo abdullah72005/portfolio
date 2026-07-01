@@ -1,0 +1,33 @@
+.about {
+  position: relative;
+  z-index: 1;
+  padding: clamp(110px, 16vh, 200px) clamp(24px, 6vw, 80px);
+}
+.wrap {
+  max-width: 980px;
+  margin: 0 auto;
+}
+.eyebrowRow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 44px;
+}
+.eyebrow {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  color: #4f7d83;
+  text-transform: uppercase;
+}
+.bio {
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-weight: 500;
+  font-size: clamp(24px, 4vw, 52px);
+  line-height: 1.28;
+  letter-spacing: -0.02em;
+}
+.word {
+  opacity: 0.14;
+  transition: opacity 0.12s linear;
+}

@@ -1,0 +1,137 @@
+.skills {
+  position: relative;
+  z-index: 1;
+  padding: clamp(70px, 9vh, 120px) clamp(24px, 6vw, 80px) clamp(90px, 12vh, 150px);
+}
+.wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.heading {
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-weight: 600;
+  font-size: clamp(28px, 4vw, 52px);
+  letter-spacing: -0.02em;
+}
+.lead {
+  margin-top: 26px;
+  max-width: 900px;
+  font-size: clamp(17px, 1.9vw, 25px);
+  line-height: 1.5;
+  color: #6f7b79;
+}
+.lead em {
+  font-style: italic;
+  color: #aab6b4;
+}
+.lead strong {
+  font-weight: 600;
+  color: #e8edec;
+}
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: clamp(36px, 5vh, 56px);
+  margin-bottom: 14px;
+}
+.hint {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  color: #7d8987;
+}
+.shuffleBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: transparent;
+  color: #9fb0ae;
+  cursor: pointer;
+  font-size: 17px;
+  transition: color 0.35s, border-color 0.35s, transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.shuffleBtn:hover {
+  color: #5fb6c2;
+  border-color: rgba(79, 168, 181, 0.5);
+  transform: rotate(-180deg);
+}
+.physicsBox {
+  position: relative;
+  width: 100%;
+  height: clamp(400px, 56vh, 560px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 16px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.012);
+  cursor: grab;
+  touch-action: pan-y;
+}
+.skillChip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  will-change: transform;
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-size: clamp(12px, 1.4vw, 17px);
+  font-weight: 500;
+  color: #e8edec;
+  background: rgba(255, 255, 255, 0.045);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 11px;
+  padding: 8px 13px;
+  white-space: nowrap;
+  user-select: none;
+}
+@media (min-width: 480px) {
+  .skillChip {
+    padding: 11px 17px;
+  }
+}
+
+.dragHint {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+.dragHintVisible {
+  opacity: 1;
+}
+.dragHintIcon {
+  width: 72px;
+  height: 28px;
+  color: rgba(255, 255, 255, 0.75);
+  animation: hintSwipe 1.6s ease-in-out infinite;
+}
+.dragHintLabel {
+  font-family: var(--font-jetbrains-mono), monospace;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.7);
+  text-transform: uppercase;
+}
+@keyframes hintSwipe {
+  0%,
+  100% {
+    transform: translateX(-10px) scaleX(1);
+  }
+  50% {
+    transform: translateX(10px) scaleX(1.08);
+  }
+}
