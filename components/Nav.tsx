@@ -7,8 +7,8 @@ import { useLanguage } from "@/components/LanguageProvider";
 
 type NavLink = { num: string; label: string; href: string; color?: string };
 
-const GITHUB = "https://github.com/";
-const LINKEDIN = "https://linkedin.com/";
+const GITHUB = "https://github.com/abdullah72005";
+const LINKEDIN = "https://www.linkedin.com/in/abdullah72005/";
 
 function Logo({ href, mobile }: { href: string; mobile?: boolean }) {
   return (

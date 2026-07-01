@@ -23,7 +23,7 @@ export default function RbacSaasCaseStudy() {
         </Link>
         <div className={styles.navRight}>
           <span className={styles.caseLabel}>{cs.navCaseLabel}</span>
-          <a href="https://github.com/" target="_blank" rel="noreferrer" className={styles.sourceLink}>
+          <a href="https://github.com/abdullah72005" target="_blank" rel="noreferrer" className={styles.sourceLink}>
             {cs.navSource}
           </a>
         </div>

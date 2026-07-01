@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { useLanguage } from "@/components/LanguageProvider";
 import styles from "./Contact.module.css";
 
-const EMAIL = "abdullah.hesham@dev.eg";
+const EMAIL = "abdullahhesham005@gmail.com";
 
 export function Contact({ isMobile }: { isMobile: boolean }) {
   const { dict } = useLanguage();
@@ -45,10 +45,10 @@ export function Contact({ isMobile }: { isMobile: boolean }) {
             <span className={styles.copyLabel}>{copyLabel}</span>
           </button>
           <div className={styles.socials}>
-            <a href="https://github.com/" target="_blank" rel="noreferrer">
+            <a href="https://github.com/abdullah72005" target="_blank" rel="noreferrer">
               {dict.githubLabel}
             </a>
-            <a href="https://linkedin.com/" target="_blank" rel="noreferrer">
+            <a href="https://www.linkedin.com/in/abdullah72005/" target="_blank" rel="noreferrer">
               {dict.linkedinLabel}
             </a>
           </div>
