@@ -198,11 +198,22 @@ export function Skills() {
         if (!touchDrag.active) {
           const dx = touch.clientX - touchDrag.startX;
           const dy = touch.clientY - touchDrag.startY;
-          if (Math.hypot(dx, dy) > MOVE_CANCEL_PX) {
-            clearTimeout(touchDrag.longPressTimer);
+          if (Math.hypot(dx, dy) <= MOVE_CANCEL_PX) return;
+
+          clearTimeout(touchDrag.longPressTimer);
+          // touch-action is pan-y, so the browser only ever claims *vertical*
+          // scroll gestures natively -- a horizontal-dominant move can never
+          // be a scroll, so start dragging immediately instead of waiting out
+          // the long-press. This lets a normal continuous grab-and-drag work
+          // without the finger having to pause first.
+          if (Math.abs(dx) <= Math.abs(dy) * 1.5) {
             touchDrag = null;
+            return;
           }
-          return;
+          touchDrag.active = true;
+          box.style.cursor = "grabbing";
+          setShowHint(false);
+          clearTimeout(hintTimerRef.current);
         }
 
         e.preventDefault();
