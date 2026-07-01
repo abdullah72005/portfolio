@@ -59,6 +59,19 @@
 .copyLabel {
   color: #5f6f6d;
   font-size: 12px;
+  white-space: nowrap;
+}
+@media (max-width: 520px) {
+  .emailBtn {
+    width: 100%;
+    flex-wrap: wrap;
+    row-gap: 6px;
+    border-radius: 20px;
+  }
+  .copyLabel {
+    flex: 1 0 100%;
+    text-align: end;
+  }
 }
 .socials {
   display: flex;
