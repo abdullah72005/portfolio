@@ -2,7 +2,7 @@
   position: relative;
   z-index: 1;
   padding: clamp(110px, 16vh, 200px) clamp(24px, 6vw, 80px) clamp(80px, 10vh, 120px);
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-top: 1px solid rgba(239, 229, 208, 0.06);
 }
 .wrap {
   max-width: 1200px;
@@ -12,18 +12,19 @@
   font-family: var(--font-jetbrains-mono), monospace;
   font-size: 11px;
   letter-spacing: 0.18em;
-  color: #4f7d83;
+  color: #6f8ea8;
   text-transform: uppercase;
 }
 .heading {
   margin-top: 26px;
   font-family: var(--font-space-grotesk), sans-serif;
   font-weight: 600;
+  font-size: clamp(40px, 8vw, 108px);
   line-height: 0.98;
   letter-spacing: -0.035em;
 }
 .accent {
-  color: #5fb6c2;
+  color: var(--blue);
 }
 .row {
   margin-top: 50px;
@@ -38,26 +39,26 @@
   gap: 12px;
   font-family: var(--font-jetbrains-mono), monospace;
   font-size: clamp(15px, 1.8vw, 20px);
-  color: #e8edec;
+  color: var(--text);
   background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(239, 229, 208, 0.14);
   border-radius: 999px;
   padding: 14px 24px;
   cursor: pointer;
   transition: border-color 0.4s, background 0.4s;
 }
 .emailBtn:hover {
-  border-color: rgba(79, 168, 181, 0.6);
-  background: rgba(79, 168, 181, 0.06);
+  border-color: rgba(127, 178, 221, 0.6);
+  background: rgba(127, 178, 221, 0.06);
 }
 .dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #5fb6c2;
+  background: var(--blue);
 }
 .copyLabel {
-  color: #5f6f6d;
+  color: var(--dim);
   font-size: 12px;
   white-space: nowrap;
 }
@@ -67,6 +68,8 @@
     flex-wrap: wrap;
     row-gap: 6px;
     border-radius: 20px;
+    padding: 14px 18px;
+    font-size: clamp(13px, 4vw, 16px);
   }
   .copyLabel {
     flex: 1 0 100%;
@@ -81,11 +84,11 @@
 .socials a {
   font-family: var(--font-jetbrains-mono), monospace;
   font-size: 14px;
-  color: #9fb0ae;
+  color: var(--soft);
   transition: color 0.35s;
 }
 .socials a:hover {
-  color: #5fb6c2;
+  color: var(--blue);
 }
 .footer {
   margin-top: 90px;
@@ -95,5 +98,16 @@
   gap: 16px;
   font-family: var(--font-jetbrains-mono), monospace;
   font-size: 12px;
-  color: #4f5f5d;
+  color: var(--dim);
+}
+:global([lang="ar"]) .heading {
+  line-height: 1.35;
+}
+@media (max-width: 760px) {
+  .eyebrow {
+    font-size: 12px;
+  }
+  .heading {
+    font-size: clamp(32px, 12vw, 108px);
+  }
 }

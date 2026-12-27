@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import styles from "./Nav.module.css";
 import { useLanguage } from "@/components/LanguageProvider";
+import { Logo as Picture } from "@/components/Logo";
 
 type NavLink = { num: string; label: string; href: string; color?: string };
 
@@ -12,9 +13,8 @@ const LINKEDIN = "https://www.linkedin.com/in/abdullah72005/";
 
 function Logo({ href, mobile }: { href: string; mobile?: boolean }) {
   return (
-    <Link href={href} aria-label="Home" className={mobile ? styles.logoMobile : styles.logo}>
-      <span style={{ color: "#5fb6c2" }}>{"{"}</span>ah
-      <span style={{ color: "#5fb6c2" }}>{"}"}</span>
+    <Link href={href} aria-label="Abdullah Hesham, home" className={`${mobile ? styles.logoMobile : styles.logo} tap`}>
+      <Picture size={28} />
     </Link>
   );
 }
@@ -43,39 +43,20 @@ function LangToggle({ mobile }: { mobile?: boolean }) {
     <button
       onClick={toggleLang}
       aria-label="Toggle language"
-      className={mobile ? styles.langToggleMobile : styles.langToggle}
+      className={`${mobile ? styles.langToggleMobile : styles.langToggle} tap`}
     >
       {dict.langToggleLabel}
     </button>
   );
 }
 
-export function useIsMobile() {
-  const [isMobile, setIsMobile] = useState(false);
-  useEffect(() => {
-    const mq = window.matchMedia("(max-width: 760px)");
-    const apply = () => setIsMobile(mq.matches);
-    apply();
-    if (mq.addEventListener) mq.addEventListener("change", apply);
-    else mq.addListener(apply);
-    return () => {
-      if (mq.removeEventListener) mq.removeEventListener("change", apply);
-      else mq.removeListener(apply);
-    };
-  }, []);
-  return isMobile;
-}
-
 export function Sidebar({
   homeHref = "/",
   links,
-  isMobile,
 }: {
   homeHref?: string;
   links: NavLink[];
-  isMobile: boolean;
 }) {
-  if (isMobile) return null;
   return (
     <aside className={styles.sidebar}>
       <Logo href={homeHref} />
@@ -85,7 +66,7 @@ export function Sidebar({
             key={link.label}
             href={link.href}
             className={styles.navlink}
-            style={{ color: link.color ?? "rgba(236,241,240,0.8)" }}
+            style={{ color: link.color ?? "var(--soft)" }}
           >
             <span className={styles.line} />
             {link.label}
@@ -103,27 +84,36 @@ export function Sidebar({
 export function MobileNav({
   homeHref = "/",
   links,
-  isMobile,
 }: {
   homeHref?: string;
   links: NavLink[];
-  isMobile: boolean;
 }) {
   const { dict } = useLanguage();
   const [open, setOpen] = useState(false);
-  if (!isMobile) return null;
+
+  // while the menu is open the page behind it stays put, and Escape closes it
+  useEffect(() => {
+    if (!open) return;
+    const root = document.documentElement;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    root.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+    return () => {
+      root.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
 
   return (
     <>
       <div className={styles.topbar}>
         <Logo href={homeHref} mobile />
-        <button onClick={() => setOpen((o) => !o)} aria-label="Menu" className={styles.menuBtn}>
+        <button onClick={() => setOpen((o) => !o)} aria-label="Menu" aria-expanded={open} className={styles.menuBtn}>
           {open ? "✕" : "☰"}
         </button>
       </div>
       <div
-        className={styles.fullscreenMenu}
-        style={{ opacity: open ? 1 : 0, pointerEvents: open ? "auto" : "none" }}
+        className={`${styles.fullscreenMenu} ${open ? styles.menuOpen : ""}`}
       >
         {links.map((link) => (
           <Link key={link.label} href={link.href} onClick={() => setOpen(false)} className={styles.menuLink}>
@@ -132,10 +122,10 @@ export function MobileNav({
           </Link>
         ))}
         <div className={styles.menuSocials}>
-          <a href={GITHUB} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>
+          <a className="tap" href={GITHUB} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>
             {dict.githubLabel}
           </a>
-          <a href={LINKEDIN} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>
+          <a className="tap" href={LINKEDIN} target="_blank" rel="noreferrer" onClick={() => setOpen(false)}>
             {dict.linkedinLabel}
           </a>
           <LangToggle mobile />

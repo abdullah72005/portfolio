@@ -17,7 +17,7 @@
   font-family: var(--font-jetbrains-mono), monospace;
   font-size: 11px;
   letter-spacing: 0.18em;
-  color: #4f7d83;
+  color: #6f8ea8;
   text-transform: uppercase;
 }
 .bio {
@@ -28,6 +28,11 @@
   letter-spacing: -0.02em;
 }
 .word {
-  opacity: 0.14;
+  opacity: 0.3;
   transition: opacity 0.12s linear;
+}
+@media (max-width: 760px) {
+  .eyebrow {
+    font-size: 12px;
+  }
 }

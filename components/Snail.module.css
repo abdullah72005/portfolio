@@ -1,0 +1,67 @@
+.line {
+  position: absolute;
+  bottom: 100%;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  height: 24px;
+  overflow-x: clip;
+  pointer-events: none;
+}
+.sitting {
+  display: block;
+}
+.snail {
+  position: relative;
+  display: block;
+  width: 39px;
+  height: 24px;
+}
+.snail svg {
+  display: block;
+}
+/* same colors as the chart on GitHub */
+.o {
+  fill: #cf8a35;
+}
+.x {
+  fill: #8a5a1f;
+}
+.b,
+.e {
+  fill: #d7cdc2;
+}
+.stand,
+.step,
+.look,
+.peek,
+.hide {
+  display: none;
+}
+.snail[data-frame="stand"] .stand,
+.snail[data-frame="step"] .step,
+.snail[data-frame="look"] .look,
+.snail[data-frame="peek"] .peek,
+.snail[data-frame="hide"] .hide {
+  display: inline;
+}
+/* measured from the left in both languages */
+.line .snail {
+  position: absolute;
+  left: 0;
+}
+/* the trail he leaves on the line */
+.line .snail::after {
+  content: "";
+  position: absolute;
+  right: 30px;
+  bottom: 0;
+  width: 84px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #d7cdc2);
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+.line .snail[data-walking="true"]::after {
+  opacity: 0.75;
+}

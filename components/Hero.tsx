@@ -2,10 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/components/LanguageProvider";
+import { Snail } from "@/components/Snail";
 import styles from "./Hero.module.css";
 
-const LATIN_SCRAMBLE = "ABCDEFGHIJKLMNOPQRSTUVWXYZ#/<>_=:";
-const ARABIC_SCRAMBLE = "ابتثجحخدذرزسشصضطظعغفقكلمنهوي٠١٢٣٤٥٦٧٨٩";
+const SCRAMBLE = "ABCDEFGHIJKLMNOPQRSTUVWXYZ#/<>_=:";
 
 function useSphereCanvas() {
   const ref = useRef<HTMLCanvasElement | null>(null);
@@ -15,25 +15,24 @@ function useSphereCanvas() {
     if (!c) return;
     const ctx = c.getContext("2d");
     if (!ctx) return;
-    const DPR = Math.min(window.devicePixelRatio || 1, 2);
+    const SCALE = 1 / 8; // it is only soft light, so a small canvas stretched up looks the same
     let w = 0,
       h = 0;
     const resize = () => {
       w = c.clientWidth;
       h = c.clientHeight;
-      c.width = w * DPR;
-      c.height = h * DPR;
+      c.width = Math.ceil(w * SCALE);
+      c.height = Math.ceil(h * SCALE);
     };
     resize();
-    window.addEventListener("resize", resize);
 
     const cols: [number, number, number][] = [
-      [64, 128, 140],
-      [95, 182, 194],
-      [150, 196, 200],
-      [38, 66, 74],
-      [110, 162, 170],
-      [80, 140, 150],
+      [58, 74, 38],
+      [96, 104, 46],
+      [44, 62, 52],
+      [120, 96, 48],
+      [52, 70, 84],
+      [74, 88, 40],
     ];
     const blobs = Array.from({ length: 6 }).map((_, i) => ({
       ox: 0.36 + Math.random() * 0.58,
@@ -48,10 +47,11 @@ function useSphereCanvas() {
 
     let t = 0;
     let raf = 0;
-    const loop = () => {
-      t += 0.0042;
-      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
-      ctx.clearRect(0, 0, w, h);
+    const paint = () => {
+      // clear before scaling: the canvas is rounded up, so w and h stop just short of its last column
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, c.width, c.height);
+      ctx.setTransform(SCALE, 0, 0, SCALE, 0, 0);
       ctx.globalCompositeOperation = "lighter";
       for (const b of blobs) {
         const x = (b.ox + Math.sin(t * b.sp + b.ph) * b.ax) * w;
@@ -67,26 +67,46 @@ function useSphereCanvas() {
         ctx.fill();
       }
       ctx.globalCompositeOperation = "source-over";
-      raf = requestAnimationFrame(loop);
     };
-    loop();
+    let last = 0;
+    const loop = (now: number) => {
+      raf = requestAnimationFrame(loop);
+      if (now - last < 32) return;
+      t += Math.min(0.02, (now - last) * 0.00025);
+      last = now;
+      paint();
+    };
+    paint();
+    const onResize = () => {
+      resize();
+      paint();
+    };
+    window.addEventListener("resize", onResize);
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const seen = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(raf);
+      if (entry.isIntersecting && !still) raf = requestAnimationFrame(loop);
+    });
+    seen.observe(c);
 
     return () => {
+      seen.disconnect();
       cancelAnimationFrame(raf);
-      window.removeEventListener("resize", resize);
+      window.removeEventListener("resize", onResize);
     };
   }, []);
 
   return ref;
 }
 
-function useRoleScramble(roleList: string[], lang: string) {
+function useRoleScramble(roleList: string[]) {
   const [roleWord, setRoleWord] = useState(roleList[0]);
+  const [target, setTarget] = useState(roleList[0]);
   const roleIdxRef = useRef(0);
   const scrambleTimerRef = useRef<ReturnType<typeof setInterval> | undefined>(undefined);
 
   useEffect(() => {
-    const chars = lang === "ar" ? ARABIC_SCRAMBLE : LATIN_SCRAMBLE;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const scrambleTo = (target: string) => {
       let frame = 0;
@@ -100,7 +120,7 @@ function useRoleScramble(roleList: string[], lang: string) {
           if (i < settled || ch === " " || ch === "&" || ch === "-") {
             out += ch;
           } else {
-            out += chars[Math.floor(Math.random() * chars.length)];
+            out += SCRAMBLE[Math.floor(Math.random() * SCRAMBLE.length)];
           }
         }
         setRoleWord(out);
@@ -113,6 +133,7 @@ function useRoleScramble(roleList: string[], lang: string) {
 
     const roleTimer = setInterval(() => {
       roleIdxRef.current = (roleIdxRef.current + 1) % roleList.length;
+      setTarget(roleList[roleIdxRef.current]);
       scrambleTo(roleList[roleIdxRef.current]);
     }, 2600);
 
@@ -120,16 +141,18 @@ function useRoleScramble(roleList: string[], lang: string) {
       clearInterval(roleTimer);
       clearInterval(scrambleTimerRef.current);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [lang]);
+     
+  }, [roleList]);
 
-  return roleWord;
+  return [roleWord, target];
 }
 
-export function Hero({ isMobile }: { isMobile: boolean }) {
+export function Hero() {
   const { dict, lang } = useLanguage();
   const sphereRef = useSphereCanvas();
-  const roleWord = useRoleScramble(dict.hero.roleList, lang);
+  const [roleWord, target] = useRoleScramble(dict.hero.roleList);
+  const sizerRef = useRef<HTMLSpanElement | null>(null);
+  const [wordWidth, setWordWidth] = useState<number>();
   const [loaded, setLoaded] = useState(false);
 
   useEffect(() => {
@@ -137,82 +160,56 @@ export function Hero({ isMobile }: { isMobile: boolean }) {
     return () => clearTimeout(t);
   }, []);
 
-  const revTf = loaded ? "translateY(0)" : "translateY(24px)";
-  const revOp = loaded ? 1 : 0;
+  // The box follows the width of the word it is heading for, not of the scrambled letters.
+  useEffect(() => {
+    const sizer = sizerRef.current;
+    if (!sizer) return;
+    const measure = new ResizeObserver(() => setWordWidth(Math.ceil(sizer.getBoundingClientRect().width)));
+    measure.observe(sizer);
+    return () => measure.disconnect();
+  }, []);
+
+  const rev = (delay: number) => ({
+    opacity: loaded ? 1 : 0,
+    transform: loaded ? "none" : "translateY(24px)",
+    transitionDelay: `${delay}s`,
+  });
+
+  const badge = (
+    <span key="badge" className={styles.roleBadge} style={rev(0.14)} aria-hidden="true">
+      <span className={styles.roleWord} style={{ width: wordWidth }}>
+        {roleWord}
+      </span>
+      <span ref={sizerRef} className={`${styles.roleWord} ${styles.sizer}`}>
+        {target}
+      </span>
+    </span>
+  );
+  const engineer = (
+    <span key="engineer" className={styles.engineerRow} style={rev(0.22)} aria-hidden="true">
+      <span className={styles.engineer}>{dict.hero.engineer}</span>
+      <span className={styles.rule}>
+        <Snail walk={0} />
+      </span>
+    </span>
+  );
 
   return (
     <header
       id="top"
       className={styles.hero}
-      style={{
-        paddingTop: isMobile ? "96px" : "110px",
-        paddingLeft: isMobile ? "22px" : "clamp(24px,5vw,90px)",
-        paddingRight: isMobile ? "22px" : "clamp(24px,5vw,90px)",
-      }}
     >
       <canvas ref={sphereRef} className={styles.sphere} />
       <div className={styles.scrim} />
       <div className={styles.content}>
-        <div
-          className={styles.reveal}
-          style={{ opacity: revOp, transform: revTf, transitionDelay: "0.05s" }}
-        >
-          <span
-            className={styles.eyebrow}
-            style={{
-              fontSize: isMobile ? "11px" : "clamp(14px,1.4vw,19px)",
-              letterSpacing: isMobile ? "0.18em" : "0.3em",
-            }}
-          >
-            {dict.hero.eyebrow}
-          </span>
-        </div>
-        <div
-          className={styles.reveal}
-          style={{
-            opacity: revOp,
-            transform: revTf,
-            transitionDelay: "0.14s",
-            marginTop: "clamp(10px,1.4vh,20px)",
-          }}
-        >
-          <div
-            className={styles.roleBadge}
-            style={{
-              padding: isMobile ? "4px 16px" : "clamp(2px,0.5vh,8px) clamp(16px,1.6vw,30px)",
-              minWidth: isMobile ? "auto" : "clamp(240px,34vw,560px)",
-            }}
-          >
-            <span
-              className={styles.roleWord}
-              style={{ fontSize: isMobile ? "clamp(30px,15vw,58px)" : "clamp(40px,8vw,118px)" }}
-            >
-              {roleWord}
-            </span>
-          </div>
-        </div>
-        <div
-          className={styles.engineerRow}
-          style={{
-            gap: isMobile ? "14px" : "clamp(16px,2vw,38px)",
-            opacity: revOp,
-            transform: revTf,
-            transitionDelay: "0.22s",
-            marginTop: "clamp(10px,1.4vh,20px)",
-          }}
-        >
-          <h1
-            className={styles.engineer}
-            style={{ fontSize: isMobile ? "clamp(34px,15vw,58px)" : "clamp(54px,10vw,148px)" }}
-          >
-            {dict.hero.engineer}
-          </h1>
-          <span className={styles.rule} />
-        </div>
-        <p
-          className={`${styles.tagline} ${styles.reveal}`}
-          style={{ opacity: revOp, transform: revTf, transitionDelay: "0.34s" }}
-        >
+        <p className={styles.name} style={rev(0.05)}>
+          {dict.hero.eyebrow}
+        </p>
+        <h1 className={styles.heading} aria-label={dict.hero.title}>
+          {/* English reads "Backend Engineer", Arabic reads "مهندس Backend" */}
+          {lang === "ar" ? [engineer, badge] : [badge, engineer]}
+        </h1>
+        <p className={styles.tagline} style={rev(0.34)}>
           {dict.hero.tagline}
         </p>
       </div>

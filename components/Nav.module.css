@@ -1,23 +1,12 @@
 .logo {
   display: inline-flex;
-  align-items: baseline;
-  font-family: var(--font-jetbrains-mono), monospace;
-  font-weight: 500;
-  font-size: 24px;
-  letter-spacing: -0.01em;
-  color: #ffffff;
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.logo:hover {
-  transform: scale(1.06);
 }
 .logoMobile {
   composes: logo;
-  font-size: 20px;
 }
 
 .social {
-  color: #ffffff;
+  color: var(--text);
   opacity: 0.7;
   transition: opacity 0.35s;
 }
@@ -37,7 +26,6 @@
   align-items: center;
   justify-content: space-between;
   padding: 26px 0 24px;
-  mix-blend-mode: difference;
 }
 .links {
   display: flex;
@@ -57,7 +45,7 @@
   --nav-line: 0%;
 }
 .navlink:hover {
-  color: #ffffff !important;
+  color: var(--text) !important;
   --nav-line: 104%;
 }
 .line {
@@ -66,7 +54,7 @@
   top: -2%;
   width: 3px;
   height: var(--nav-line);
-  background: #5fb6c2;
+  background: var(--blue);
   transform: translateX(-50%);
   transition: height 0.5s cubic-bezier(0.22, 1, 0.36, 1);
   pointer-events: none;
@@ -84,24 +72,24 @@
   left: 0;
   right: 0;
   z-index: 70;
-  display: flex;
+  display: none;
   align-items: center;
   justify-content: space-between;
   padding: 16px 20px;
-  background: rgba(10, 14, 14, 0.7);
+  background: rgba(13, 16, 12, 0.7);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(239, 229, 208, 0.06);
 }
 .menuBtn {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
   background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(239, 229, 208, 0.14);
   border-radius: 50%;
-  color: #ffffff;
+  color: var(--text);
   font-size: 16px;
   cursor: pointer;
 }
@@ -109,13 +97,17 @@
   position: fixed;
   inset: 0;
   z-index: 65;
-  background: #0a0e0e;
-  display: flex;
+  background: var(--bg);
+  display: none;
   flex-direction: column;
-  justify-content: center;
+  justify-content: safe center;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  opacity: 0;
+  visibility: hidden;
   padding: 0 32px;
   gap: 28px;
-  transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.35s;
 }
 .menuLink {
   display: flex;
@@ -125,12 +117,12 @@
   font-weight: 600;
   font-size: 34px;
   letter-spacing: -0.02em;
-  color: #f4f8f7;
+  color: var(--text);
 }
 .menuNum {
   font-family: var(--font-jetbrains-mono), monospace;
   font-size: 13px;
-  color: #5fb6c2;
+  color: var(--blue);
 }
 .menuSocials {
   display: flex;
@@ -141,16 +133,16 @@
 .menuSocials a {
   font-family: var(--font-jetbrains-mono), monospace;
   font-size: 14px;
-  color: #9fb0ae;
+  color: var(--soft);
 }
 
 .langToggle {
   font-family: var(--font-jetbrains-mono), monospace;
   font-size: 11px;
   letter-spacing: 0.04em;
-  color: #9fb0ae;
+  color: var(--soft);
   background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(239, 229, 208, 0.16);
   border-radius: 999px;
   padding: 4px 9px;
   cursor: pointer;
@@ -158,16 +150,43 @@
   margin-top: 4px;
 }
 .langToggle:hover {
-  color: #5fb6c2;
-  border-color: rgba(79, 168, 181, 0.5);
+  color: var(--blue);
+  border-color: rgba(127, 178, 221, 0.5);
 }
 .langToggleMobile {
   font-family: var(--font-jetbrains-mono), monospace;
   font-size: 14px;
-  color: #9fb0ae;
+  color: var(--soft);
   background: transparent;
-  border: 1px solid rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(239, 229, 208, 0.16);
   border-radius: 999px;
   padding: 6px 14px;
   cursor: pointer;
+}
+.menuOpen {
+  opacity: 1;
+  visibility: visible;
+}
+@media (max-width: 760px), (max-height: 500px) {
+  .sidebar {
+    display: none;
+  }
+  .topbar {
+    display: flex;
+    padding-block: 10px;
+    background: rgba(13, 16, 12, 0.94);
+    backdrop-filter: none;
+  }
+  .fullscreenMenu {
+    display: flex;
+    padding-block: 84px 28px;
+  }
+}
+@media (max-height: 500px) {
+  .fullscreenMenu {
+    gap: 10px;
+  }
+  .menuLink {
+    font-size: 26px;
+  }
 }

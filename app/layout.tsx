@@ -1,36 +1,28 @@
-import type { Metadata } from "next";
-import { Space_Grotesk, Inter, JetBrains_Mono, Cairo } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import localFont from "next/font/local";
 import "./globals.css";
 import { LanguageProvider } from "@/components/LanguageProvider";
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-});
-
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
-  weight: ["400", "500"],
-});
-
-const cairo = Cairo({
+// Kept in the repo so a build never depends on Google Fonts. All four are under the SIL Open Font License.
+const spaceGrotesk = localFont({ src: "./fonts/space-grotesk.woff2", weight: "400 700", variable: "--font-space-grotesk" });
+const inter = localFont({ src: "./fonts/inter.woff2", weight: "400 600", variable: "--font-inter" });
+const jetbrainsMono = localFont({ src: "./fonts/jetbrains-mono.woff2", weight: "400 500", variable: "--font-jetbrains-mono" });
+const cairo = localFont({
+  src: "./fonts/cairo-arabic.woff2",
+  weight: "400 700",
   variable: "--font-arabic",
-  subsets: ["arabic"],
-  weight: ["400", "500", "600", "700"],
+  adjustFontFallback: false,
+  // the file carries a few stray Latin letters; keep it to Arabic
+  declarations: [{ prop: "unicode-range", value: "U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+FB50-FDFF, U+FE70-FEFC" }],
 });
+
+export const viewport: Viewport = { themeColor: "#0d100c" };
 
 export const metadata: Metadata = {
-  title: "Abdullah Hesham — Backend & QA Engineer",
+  metadataBase: new URL("https://abdullahhesham.vercel.app"),
+  title: { default: "Abdullah Hesham, backend and QA engineer", template: "%s, Abdullah Hesham" },
   description:
-    "Backend & QA engineer who treats reliability as a feature — designing APIs, hardening systems with tests, and shipping the infrastructure underneath.",
+    "Backend and QA engineer from Cairo. I build the backend, then I go looking for what's wrong with it.",
 };
 
 export default function RootLayout({

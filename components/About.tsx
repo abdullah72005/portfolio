@@ -23,7 +23,7 @@ export function About() {
         const node = wordEls.current[i];
         if (!node) continue;
         const wp = Math.max(0, Math.min(1, lead - i));
-        node.style.opacity = (0.14 + 0.86 * wp).toFixed(3);
+        node.style.opacity = (0.3 + 0.7 * wp).toFixed(3);
       }
     };
     window.addEventListener("scroll", onScroll, { passive: true });

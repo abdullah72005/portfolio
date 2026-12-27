@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Matter from "matter-js";
 import { useLanguage } from "@/components/LanguageProvider";
+import { Snail } from "@/components/Snail";
 import styles from "./Skills.module.css";
 
 type Body = Matter.Body & { _el?: HTMLElement; _w?: number; _h?: number };
@@ -10,6 +11,8 @@ type Body = Matter.Body & { _el?: HTMLElement; _w?: number; _h?: number };
 const LONG_PRESS_MS = 180;
 const MOVE_CANCEL_PX = 8;
 const HINT_MS = 8000;
+
+const side = (width: number) => (width < 500 ? 8 : 50);
 
 export function Skills() {
   const { dict } = useLanguage();
@@ -19,6 +22,7 @@ export function Skills() {
   const runnerRef = useRef<Matter.Runner | null>(null);
   const bodiesRef = useRef<Body[]>([]);
   const [showHint, setShowHint] = useState(true);
+  const [layout, setLayout] = useState(0); // goes up when the box changes width, e.g. a rotated phone
   const hintTimerRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 
   const scheduleHintHide = () => {
@@ -64,7 +68,7 @@ export function Skills() {
       els.forEach((el) => {
         const w = el.offsetWidth;
         const h = el.offsetHeight;
-        const x = 50 + Math.random() * Math.max(1, W * 0.55 - w);
+        const x = side(W) + Math.random() * Math.max(1, W - side(W) * 2 - w);
         const y = 24 + Math.random() * Math.max(1, H - 70 - h);
         const body = M.Bodies.rectangle(x, y, w, h, {
           chamfer: { radius: 12 },
@@ -73,7 +77,7 @@ export function Skills() {
           frictionAir: 0.045,
           density: 0.0014,
         }) as Body;
-        M.Body.setVelocity(body, { x: -(1 + Math.random() * 2), y: (Math.random() - 0.5) * 1.5 });
+        M.Body.setVelocity(body, { x: (Math.random() - 0.5) * 4, y: (Math.random() - 0.5) * 1.5 });
         M.Body.setAngularVelocity(body, (Math.random() - 0.5) * 0.08);
         body._el = el;
         body._w = w;
@@ -285,11 +289,29 @@ export function Skills() {
 
       const runner = M.Runner.create();
       runnerRef.current = runner;
-      M.Runner.run(runner, engine);
+
+      // Runs only while the box is on screen, and starts when it is first seen.
+      let demoTimer: ReturnType<typeof setTimeout> | undefined;
+      let running = false;
+      const seen = new IntersectionObserver(([entry]) => {
+        if (entry.isIntersecting === running) return;
+        running = entry.isIntersecting;
+        if (!running) return M.Runner.stop(runner);
+        M.Runner.run(runner, engine);
+        if (demoTimer) return;
+        scheduleHintHide();
+        demoTimer = setTimeout(nudge, 900);
+      });
+      cleanupFns.push(() => seen.disconnect());
+
+      const width = box.clientWidth;
+      const onResize = () => box.clientWidth !== width && setLayout((n) => n + 1);
+      window.addEventListener("resize", onResize);
+      cleanupFns.push(() => window.removeEventListener("resize", onResize));
 
       // Nudge a couple of chips shortly after load so the box visibly moves on
       // its own -- a cue that these are draggable, not just decorative labels.
-      const demoTimer = setTimeout(() => {
+      const nudge = () => {
         if (cancelled) return;
         const sample = [...bodies].sort(() => Math.random() - 0.5).slice(0, Math.min(2, bodies.length));
         sample.forEach((b) => {
@@ -298,7 +320,8 @@ export function Skills() {
           M.Body.setVelocity(b, { x: Math.cos(angle) * speed, y: Math.sin(angle) * speed });
           M.Body.setAngularVelocity(b, (Math.random() - 0.5) * 0.15);
         });
-      }, 900);
+      };
+      seen.observe(box);
       cleanupFns.push(() => clearTimeout(demoTimer));
     };
 
@@ -310,13 +333,9 @@ export function Skills() {
       if (runnerRef.current) Matter.Runner.stop(runnerRef.current);
       if (engineRef.current) Matter.Engine.clear(engineRef.current);
     };
-  }, []);
+  }, [layout]);
 
-  useEffect(() => {
-    scheduleHintHide();
-    return () => clearTimeout(hintTimerRef.current);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  useEffect(() => () => clearTimeout(hintTimerRef.current), []);
 
   const resetSkills = () => {
     const box = boxRef.current;
@@ -325,8 +344,8 @@ export function Skills() {
     const W = box.clientWidth;
     const Hh = box.clientHeight;
     bodiesRef.current.forEach((b) => {
-      M.Body.setPosition(b, { x: 50 + Math.random() * (W * 0.55), y: 24 + Math.random() * (Hh - 70) });
-      M.Body.setVelocity(b, { x: -(1 + Math.random() * 2), y: (Math.random() - 0.5) * 1.5 });
+      M.Body.setPosition(b, { x: side(W) + (b._w ?? 0) / 2 + Math.random() * Math.max(1, W - side(W) * 2 - (b._w ?? 0)), y: 24 + Math.random() * (Hh - 70) });
+      M.Body.setVelocity(b, { x: (Math.random() - 0.5) * 4, y: (Math.random() - 0.5) * 1.5 });
       M.Body.setAngularVelocity(b, (Math.random() - 0.5) * 0.08);
     });
     setShowHint(true);
@@ -340,24 +359,15 @@ export function Skills() {
           {dict.skills.heading}
         </h2>
         <p data-reveal className={styles.lead}>
-          {dict.skills.lead.pre}
-          <em>{dict.skills.lead.em}</em>
-          {dict.skills.lead.mid1}
-          <strong>{dict.skills.lead.strong1}</strong>
-          {dict.skills.lead.mid2}
-          <strong>{dict.skills.lead.strong2}</strong>
-          {dict.skills.lead.mid3}
-          <strong>{dict.skills.lead.strong3}</strong>
-          {dict.skills.lead.mid4}
-          <strong>{dict.skills.lead.strong4}</strong>
-          {dict.skills.lead.end}
+          {dict.skills.lead}
         </p>
         <div className={styles.controls}>
           <span className={styles.hint}>{dict.skills.helpHint}</span>
-          <button onClick={resetSkills} aria-label="Shuffle skills" className={styles.shuffleBtn}>
+          <button onClick={resetSkills} aria-label="Shuffle skills" className={`${styles.shuffleBtn} tap`}>
             ↻
           </button>
-          <span className={styles.hint}>{dict.skills.dragHint}</span>
+          <span className={`${styles.hint} mouse`}>{dict.skills.dragHint}</span>
+          <span className={`${styles.hint} touch`}>{dict.skills.dragHintTouch}</span>
         </div>
         <div ref={boxRef} className={styles.physicsBox}>
           {dict.skills.skillDefs.map((label, i) => (
@@ -367,10 +377,19 @@ export function Skills() {
                 skillEls.current[i] = el;
               }}
               className={styles.skillChip}
+              dir="ltr"
             >
               {label}
             </span>
           ))}
+          <span
+            ref={(el) => {
+              skillEls.current[dict.skills.skillDefs.length] = el;
+            }}
+            className={styles.snailChip}
+          >
+            <Snail />
+          </span>
           <div
             className={`${styles.dragHint} ${showHint ? styles.dragHintVisible : ""}`}
             aria-hidden="true"

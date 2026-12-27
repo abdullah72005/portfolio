@@ -4,6 +4,7 @@ import { useEffect } from "react";
 
 export function useReveal(deps: unknown[] = []) {
   useEffect(() => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const t = setTimeout(() => {
       const nodes = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
       if (nodes.length === 0) return;

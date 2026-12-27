@@ -2,82 +2,111 @@
   position: relative;
   z-index: 1;
   min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
   justify-content: center;
   overflow: hidden;
+  padding: 90px clamp(24px, 5vw, 90px);
 }
+/* out-of-focus forest, taken from the logo picture */
 .sphere {
   position: absolute;
   top: 0;
-  right: 0;
+  inset-inline-end: 0;
   width: min(74%, 1180px);
   height: 100%;
-  z-index: 0;
   pointer-events: none;
-  filter: blur(26px);
+  mask-image: linear-gradient(to right, transparent, #000 14%), linear-gradient(to top, transparent, #000 12%);
+  mask-composite: intersect;
 }
 .scrim {
   position: absolute;
   inset: 0;
-  z-index: 0;
   pointer-events: none;
-  background: linear-gradient(90deg, #0a0e0e 19%, rgba(10, 14, 14, 0.45) 46%, transparent 72%);
+  background: linear-gradient(90deg, var(--bg) 22%, rgba(13, 16, 12, 0.45) 50%, transparent 78%);
+}
+:global([dir="rtl"]) .sphere {
+  mask-image: linear-gradient(to left, transparent, #000 14%), linear-gradient(to top, transparent, #000 12%);
+}
+:global([dir="rtl"]) .scrim {
+  transform: scaleX(-1);
 }
 .content {
   position: relative;
   z-index: 1;
-  max-width: 1180px;
   width: 100%;
-  margin: 0 auto;
 }
-.reveal {
+.name,
+.tagline,
+.roleBadge,
+.engineerRow {
   transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.eyebrow {
+.name {
   font-family: var(--font-jetbrains-mono), monospace;
-  color: #8a9694;
+  font-size: clamp(14px, 1.4vw, 19px);
+  letter-spacing: 0.3em;
   text-transform: uppercase;
+  color: var(--muted);
+}
+.heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(10px, 1.4vh, 20px);
+  margin-top: clamp(10px, 1.4vh, 20px);
+  font-family: var(--font-space-grotesk), sans-serif;
+  font-weight: 600;
 }
 .roleBadge {
   display: inline-flex;
   align-items: center;
-  background: #5fb6c2;
-  box-shadow: 0 0 70px rgba(79, 168, 181, 0.28);
+  position: relative;
+  overflow: hidden;
+  padding: clamp(2px, 0.5vh, 8px) clamp(16px, 1.6vw, 30px);
+  background: var(--blue);
 }
 .roleWord {
-  font-family: var(--font-space-grotesk), sans-serif;
-  font-weight: 600;
+  font-size: clamp(40px, 8vw, 118px);
   letter-spacing: -0.02em;
   line-height: 0.95;
-  color: #06100f;
+  color: var(--bg);
   white-space: nowrap;
+  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sizer {
+  position: absolute;
+  visibility: hidden;
+  transition: none;
 }
 .engineerRow {
   display: flex;
   align-items: center;
-  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+  gap: clamp(16px, 2vw, 38px);
+  width: 100%;
 }
 .engineer {
-  font-family: var(--font-space-grotesk), sans-serif;
-  font-weight: 600;
+  font-size: clamp(54px, 10vw, 148px);
   letter-spacing: -0.03em;
   line-height: 0.88;
-  color: #f4f8f7;
+  color: var(--text);
   white-space: nowrap;
 }
 .rule {
+  position: relative;
   flex: 1;
   height: 1px;
-  background: rgba(255, 255, 255, 0.22);
-  min-width: 30px;
+  min-width: 60px;
+  margin-inline-end: 5vw;
+  background: rgba(239, 229, 208, 0.28);
 }
 .tagline {
   margin-top: clamp(30px, 4.5vh, 48px);
   max-width: 500px;
   font-size: clamp(15px, 1.4vw, 17px);
   line-height: 1.65;
-  color: #8a9794;
+  color: var(--soft);
 }
 .scrollCue {
   position: absolute;
@@ -91,10 +120,90 @@
   font-family: var(--font-jetbrains-mono), monospace;
   font-size: 11px;
   letter-spacing: 0.16em;
-  color: #5f6f6d;
   text-transform: uppercase;
+  color: var(--dim);
   z-index: 1;
+}
+.scrollCue:hover {
+  color: var(--blue);
 }
 .arrowBob {
   animation: cueBob 1.8s ease-in-out infinite;
+}
+@media (max-width: 760px) {
+  .hero {
+    padding: 80px 22px 96px;
+  }
+  .sphere {
+    width: 100%;
+  }
+  .scrim {
+    background: rgba(13, 16, 12, 0.35);
+  }
+  .name {
+    font-size: 12px;
+    letter-spacing: 0.18em;
+  }
+  .roleWord {
+    font-size: clamp(30px, 15vw, 58px);
+  }
+  .engineer {
+    font-size: clamp(34px, 15vw, 58px);
+  }
+  .rule {
+    margin-inline-end: 0;
+  }
+  /* his own full line under the title, so he has room to walk */
+  :global([lang="en"]) .engineerRow {
+    flex-wrap: wrap;
+  }
+  :global([lang="en"]) .rule {
+    flex: 1 0 100%;
+    margin-top: 26px;
+  }
+  /* the Arabic title ends with the box, so his line goes below that */
+  :global([lang="ar"]) .engineerRow {
+    display: contents;
+  }
+  :global([lang="ar"]) .rule {
+    order: 3;
+    flex: none;
+    align-self: stretch;
+    margin-top: 42px;
+  }
+  .tagline {
+    margin-top: 24px;
+    font-size: 16px;
+  }
+  .scrollCue {
+    bottom: 18px;
+    padding: 12px 20px;
+    font-size: 12px;
+  }
+}
+/* Arabic letters reach further above and below the line than Latin capitals */
+:global([lang="ar"]) .engineer {
+  line-height: 1.5;
+}
+:global([lang="ar"]) .roleWord {
+  font-size: clamp(36px, 5.8vw, 84px);
+}
+:global([lang="ar"]) .engineer {
+  font-size: clamp(42px, 6.8vw, 98px);
+}
+:global([lang="ar"]) .heading {
+  gap: 0;
+  margin-top: 0;
+}
+:global([lang="ar"]) .tagline {
+  max-width: 44ch;
+  text-wrap: balance;
+}
+@media (max-width: 760px) {
+  :global([lang="ar"]) .roleWord {
+    font-size: clamp(30px, 15vw, 58px);
+  }
+  :global([lang="ar"]) .engineer {
+    font-size: clamp(40px, 14vw, 54px);
+  }
 }
