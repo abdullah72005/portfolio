@@ -34,7 +34,7 @@ export const projects: Project[] = [
     slug: "sanatry",
     year: "2025",
     featured: true,
-    stack: ["Python", "Django", "DRF", "PostgreSQL", "Redis", "Celery", "Docker", "pytest", "Newman", "GitHub Actions"],
+    stack: ["Python", "Django", "DRF", "PostgreSQL", "Redis", "Celery", "Docker", "pytest", "Newman", "Playwright", "Vitest", "GitHub Actions"],
     copy: {
       en: {
         name: "Sanatry",
@@ -47,7 +47,7 @@ export const projects: Project[] = [
           facts: [
             ["Role", "Backend and QA"],
             ["Team", "Five developers"],
-            ["Since", "August 2025"],
+            ["Since", "June 2025"],
             ["My share", "460 of 2,090 commits, December 2026"],
           ],
           link: { label: "Open Sanatry", href: "https://app.sanatry.com" },
@@ -75,6 +75,14 @@ export const projects: Project[] = [
               body: "I built the first version. It records each change with who made it and how it ended, and the model itself refuses updates and deletes.",
             },
             {
+              title: "Absence messages on WhatsApp",
+              body: "When a student misses a class, their parent gets a WhatsApp message. Failed messages are retried, nobody gets the same one twice, and a parent who replies STOP gets no more.",
+            },
+            {
+              title: "Monthly invoices and teacher bills",
+              body: "I added monthly invoicing and rebuilt the finance, invoice and teacher bill screens around it.",
+            },
+            {
               title: "A full pass over the database",
               body: "I went through the schema and the queries, then added check constraints on money, new indexes and a time limit on every query. I also moved the CI tests from SQLite to a real Postgres, which turned up three bugs SQLite had been hiding.",
             },
@@ -85,6 +93,14 @@ export const projects: Project[] = [
             {
               title: "Tests that use the API like a client would",
               body: "I helped build a Newman suite that runs the whole API in Docker against a throwaway Postgres. In July 2026 that was 426 requests and 916 checks.",
+            },
+            {
+              title: "Browser tests with Playwright",
+              body: "They go through login, permissions, attendance, finance and student records in a real browser, on desktop and mobile. Under them are more than 1,300 frontend tests in Vitest, most of them mine.",
+            },
+            {
+              title: "CI that says what broke",
+              body: "The backend tests run as parallel jobs, and the API, frontend and browser runs leave JUnit results, so a failed check points at the test that failed.",
             },
           ],
         },
@@ -100,7 +116,7 @@ export const projects: Project[] = [
           facts: [
             ["دوري", "Backend و QA"],
             ["التيم", "5 developers"],
-            ["من إمتى", "أغسطس 2025"],
+            ["من إمتى", "يونيو 2025"],
             ["شغلي منه", "460 commit من 2,090، لحد ديسمبر 2026"],
           ],
           link: { label: "افتح Sanatry", href: "https://app.sanatry.com" },
@@ -128,6 +144,14 @@ export const projects: Project[] = [
               body: "عملت أول نسخة منه. بيسجّل كل تغيير، ومين عمله، وخلص على إيه، والـmodel نفسه بيرفض أي update أو delete.",
             },
             {
+              title: "رسايل الغياب على WhatsApp",
+              body: "لما طالب يغيب، ولي أمره بتوصله رسالة على WhatsApp. الرسالة اللي ماتبعتتش بتتبعت تاني، ومحدش بتجيله نفس الرسالة مرتين، واللي يرد بـSTOP مش بيوصله حاجة بعدها.",
+            },
+            {
+              title: "فواتير شهرية وحساب المدرسين",
+              body: "ضفت الفواتير الشهرية، وعملت شاشات الـfinance والفواتير وحساب المدرسين من جديد عليها.",
+            },
+            {
               title: "مراجعة للـdatabase من أولها لآخرها",
               body: "عدّيت على الـschema والـqueries، وبعدها ضفت check constraints على الفلوس و indexes جديدة و timeout لكل query. ونقلت الـtests في الـCI من SQLite لـPostgres حقيقي، فظهرت 3 bugs كان SQLite مداريها.",
             },
@@ -138,6 +162,14 @@ export const projects: Project[] = [
             {
               title: "Tests بتستخدم الـAPI زي أي client",
               body: "شاركت في بناء Newman suite بتشغّل الـAPI كله جوه Docker على Postgres مؤقت. في يوليو 2026 كانت 426 request و 916 check.",
+            },
+            {
+              title: "Browser tests بـPlaywright",
+              body: "بتعدّي على الـlogin والـpermissions والحضور والـfinance وبيانات الطلبة في browser حقيقي، على الكمبيوتر والموبايل. وتحتها أكتر من 1,300 frontend test بـVitest، معظمهم بتوعي.",
+            },
+            {
+              title: "CI بيقول إيه اللي وقع",
+              body: "الـbackend tests بتشتغل في jobs على التوازي، والـAPI والـfrontend والـbrowser runs بيطلّعوا JUnit results، فلو حاجة وقعت بتعرف أنهي test على طول.",
             },
           ],
         },
@@ -255,20 +287,20 @@ export const projects: Project[] = [
     slug: "lawsaas",
     year: "2026",
     featured: true,
-    stack: ["Python", "Django", "DRF", "PostgreSQL", "Postman", "Newman", "Docker", "GitHub Actions"],
+    stack: ["Python", "Django", "DRF", "PostgreSQL", "Celery", "Postman", "Newman", "Docker", "GitHub Actions"],
     copy: {
       en: {
         name: "LawSaaS",
-        category: "Legal SaaS, testing",
+        category: "Legal SaaS",
         summary:
-          "Case management for law firms, in Arabic and English. I tested the backend, rebuilt its API tests and fixed some of what I found.",
+          "Case management for law firms, in Arabic and English. I designed the backend service layer, worked on billing and exports, and did the QA.",
         study: {
           title: "LawSaaS",
-          lede: "Case management for law firms: cases, court dates, documents and fees, in Arabic and English. My part was mostly testing the backend, and fixing some of what I found.",
+          lede: "Case management for law firms: cases, court dates, documents and fees, in Arabic and English. I designed the backend service layer, worked on billing and exports, and did the QA.",
           facts: [
-            ["Role", "QA, some backend"],
-            ["Team", "Small team, most of the code is theirs"],
-            ["When", "Summer 2026"],
+            ["Role", "Backend and QA"],
+            ["Team", "Small team"],
+            ["When", "June to September 2026"],
             ["Code", "Private"],
           ],
           problem: {
@@ -276,6 +308,18 @@ export const projects: Project[] = [
             body: "Head lawyers, junior lawyers and clients all work on the same cases. A junior's note stays private until the head lawyer approves it, and a client sees only what has been opened to them. One wrong permission shows a client something their lawyer never meant to send.",
           },
           work: [
+            {
+              title: "The service layer",
+              body: "I architected the Django and DRF service layer: 65 API routes, deployed to more than five law firms.",
+            },
+            {
+              title: "Billing that charges once",
+              body: "Billing and expense approvals run in atomic transactions with row locks, and a guard stops the same work from being billed twice.",
+            },
+            {
+              title: "Exports that clean up after themselves",
+              body: "CSV exports run in Celery. Each one checks what the user is allowed to see, stops if it takes too long, and its file is deleted on a schedule.",
+            },
             {
               title: "One API test suite in place of several",
               body: "The old suites overlapped and failed at random, so I replaced them with one: 272 requests and 660 checks across all 11 backend apps, on a real Postgres. Two of those apps had no API tests before. The team has added to it since.",
@@ -293,15 +337,15 @@ export const projects: Project[] = [
       },
       ar: {
         name: "LawSaaS",
-        category: "Legal SaaS، testing",
-        summary: "إدارة قضايا لمكاتب المحاماة، عربي وإنجليزي. عملت testing للـbackend، وبنيت الـAPI tests من الأول، وصلّحت شوية من اللي لقيته.",
+        category: "Legal SaaS",
+        summary: "إدارة قضايا لمكاتب المحاماة، عربي وإنجليزي. صممت الـservice layer بتاعة الـbackend، واشتغلت على الـbilling والـexports، وعملت الـQA.",
         study: {
           title: "LawSaaS",
-          lede: "إدارة قضايا لمكاتب المحاماة: القضايا والجلسات والمستندات والأتعاب، عربي وإنجليزي. دوري كان أغلبه testing للـbackend، وصلّحت شوية من اللي لقيته.",
+          lede: "إدارة قضايا لمكاتب المحاماة: القضايا والجلسات والمستندات والأتعاب، عربي وإنجليزي. صممت الـservice layer بتاعة الـbackend، واشتغلت على الـbilling والـexports، وعملت الـQA.",
           facts: [
-            ["دوري", "QA، وشوية backend"],
-            ["التيم", "تيم صغير، ومعظم الكود بتاعهم"],
-            ["إمتى", "صيف 2026"],
+            ["دوري", "Backend و QA"],
+            ["التيم", "تيم صغير"],
+            ["إمتى", "من يونيو لسبتمبر 2026"],
             ["الكود", "Private"],
           ],
           problem: {
@@ -309,6 +353,18 @@ export const projects: Project[] = [
             body: "المحامي الكبير والمحامين الصغيرين والموكلين كلهم على نفس القضايا. ملاحظة المحامي الصغير بتفضل private لحد ما الكبير يوافق عليها، والموكل مابيشوفش غير اللي اتفتح له. Permission واحدة غلط توري الموكل حاجة محاميه ماكانش ناوي يبعتها.",
           },
           work: [
+            {
+              title: "الـservice layer",
+              body: "عملت الـarchitecture بتاعة الـservice layer بـDjango و DRF. فيها 65 API route، وشغالة في أكتر من 5 مكاتب محاماة.",
+            },
+            {
+              title: "Billing مابيحاسبش مرتين",
+              body: "الـbilling والموافقة على المصاريف شغالين بـatomic transactions و row locks، وفيه guard بيمنع إن نفس الشغل يتحاسب عليه مرتين.",
+            },
+            {
+              title: "Exports بتنضّف وراها",
+              body: "الـCSV exports شغالة بـCelery. كل export بيتأكد الأول اليوزر مسموح له يشوف إيه، وبيقف لو طوّل، والملف بيتمسح لوحده بعد كده.",
+            },
             {
               title: "API test suite واحدة بدل كذا واحدة",
               body: "الـsuites القديمة كانت مكررة وبتفشل عشوائي، فاستبدلتها كلها بواحدة: 272 request و 660 check على الـ11 app بتوع الـbackend، وعلى Postgres حقيقي. اتنين منهم ماكانش ليهم API tests خالص. والتيم زوّد عليها من ساعتها.",
