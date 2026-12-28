@@ -20,7 +20,7 @@ export const viewport: Viewport = { themeColor: "#0d100c" };
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://abdullahhesham.vercel.app"),
-  title: { default: "Abdullah Hesham, backend and QA engineer", template: "%s, Abdullah Hesham" },
+  title: { default: "Abdullah Hesham", template: "%s, Abdullah Hesham" },
   description:
     "Backend and QA engineer from Cairo. I build the backend, then I go looking for what's wrong with it.",
 };
